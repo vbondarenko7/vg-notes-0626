@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Вадим Бондаренко — ответы на вопросы скрининга (AI-интегратор)</title>
+<style>
+  :root{
+    --ink:#1c1d20; --mut:#6b6e76; --line:#e4e5e9; --bg:#fafafa; --card:#ffffff;
+    --blue:#2563eb; --blue-bg:#eaf0fe;
+    --gray:#5b5e66; --gray-bg:#eeeff2;
+    --green:#15803d; --green-bg:#e8f5ec;
+    --orange:#c2620a; --orange-bg:#fdf1e3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:780px;margin:0 auto;padding:56px 24px 80px}
+  header{margin-bottom:48px}
+  .kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 10px;font-weight:700}
+  .sub{color:var(--mut);font-size:16px}
+  nav{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+  nav a{font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);
+    background:var(--card);padding:6px 14px;border-radius:999px}
+  nav a:hover{border-color:var(--blue);color:var(--blue)}
+  section{margin-top:56px}
+  h2{font-size:22px;margin:0 0 6px;padding-top:8px}
+  .qsub{color:var(--mut);font-size:15px;margin-bottom:20px}
+  h3{font-size:16px;margin:28px 0 10px;letter-spacing:.02em}
+  p{margin:0 0 14px}
+  .lead b,.x b{font-weight:650}
+  em{font-style:italic}
+  /* flow */
+  .flow{margin:18px 0}
+  .flowtitle{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:22px 0 12px}
+  .step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:13px 16px}
+  .num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--gray-bg);color:var(--gray);
+    font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .num.g{background:var(--green-bg);color:var(--green)}
+  .num.o{background:var(--orange-bg);color:var(--orange)}
+  .stept{font-weight:600;font-size:15.5px;line-height:1.45}
+  .stepd{font-size:14.5px;color:var(--mut);margin-top:2px;line-height:1.5}
+  .chip{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 9px;border-radius:999px;
+    vertical-align:2px;margin-left:6px;white-space:nowrap}
+  .c-llm{background:var(--blue-bg);color:var(--blue)}
+  .c-code{background:var(--gray-bg);color:var(--gray)}
+  .c-hum{background:var(--green-bg);color:var(--green)}
+  .c-exp{background:var(--orange-bg);color:var(--orange)}
+  .arr{text-align:center;color:#b9bbc2;font-size:15px;line-height:1;padding:5px 0}
+  .branch{margin:8px 0 8px 40px;border:1.5px dashed var(--orange);background:var(--orange-bg);
+    border-radius:12px;padding:11px 16px;font-size:14.5px;line-height:1.5}
+  .branch b{color:var(--orange)}
+  .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);
+    border-radius:0 10px 10px 0;padding:14px 18px;font-size:15.5px;margin:20px 0}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 18px;font-size:13.5px;color:var(--mut)}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;border-radius:4px;display:inline-block}
+  ol.fails{padding-left:22px;margin:0 0 14px}
+  ol.fails li{margin-bottom:12px}
+  footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+  footer a{color:var(--blue)}
+  @media print{
+    body{background:#fff;font-size:13px}
+    .wrap{max-width:none;padding:0}
+    nav{display:none}
+    section{margin-top:30px;break-inside:auto}
+    .step,.branch,.note{break-inside:avoid}
+    h2{break-after:avoid}
+    @page{margin:18mm 16mm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Скрининг · AI-интегратор</div>
+  <h1>Ответы на вопросы скрининга</h1>
+  <div class="sub">Вадим Бондаренко · AI Workflow Engineer · июнь 2026</div>
+  <nav>
+    <a href="#q1">1 · Воркфлоу</a>
+    <a href="#q2">2 · Граница LLM</a>
+    <a href="#q3">3 · Мини-кейс</a>
+    <a href="#q4">4 · Среда</a>
+  </nav>
+</header>
+
+<section id="q1">
+  <h2>Вопрос 1 — Реализованный воркфлоу</h2>
+  <div class="qsub">Задача · стек · карта · что пошло не так · метрики</div>
+
+  <p class="lead"><b>Задача.</b> Контент-операции YouTube-канала клиента с ежедневными публикациями
+  (проект закрыт владельцем, канал удалён — ссылок показать не могу, но архитектуру и любое решение
+  готов разобрать детально). Две производственные линии: из транскрипта длинного видео — полный пакет
+  публикации (заголовок, превью, описание с таймкодами, посты для 4 платформ); из самих длинных
+  видео — вертикальные Reels с субтитрами, обложками и очередью постинга.</p>
+
+  <p class="x"><b>Стек.</b> Claude + SKILL.md-файлы как персистентный слой правил + Notion как база
+  воркфлоу и документации. Для Reels — Claude Code: Whisper (word-level таймкоды), ffmpeg/ffprobe,
+  python-скрипты генерации субтитров, Notion MCP для очереди постинга.</p>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--blue-bg);border:1px solid var(--blue)"></i> LLM</span>
+    <span><i class="dot" style="background:var(--gray-bg);border:1px solid var(--gray)"></i> код / правило / БД</span>
+    <span><i class="dot" style="background:var(--green-bg);border:1px solid var(--green)"></i> решение человека</span>
+  </div>
+
+  <div class="flowtitle">Этап 1 — упаковка длинного видео (Claude + SKILL.md)</div>
+  <div class="flow">
+    <div class="step"><div class="num">0</div><div>
+      <div class="stept">Анализ транскрипта <span class="chip c-llm">LLM</span></div>
+      <div class="stepd">тема, смысловые слои, выгода зрителя</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">1</div><div>
+      <div class="stept">3–5 «контрактов с зрителем» <span class="chip c-llm">LLM</span> <span class="chip c-hum">выбор клиента</span></div>
+      <div class="stepd">«зритель останется, потому что … — и получит …»</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">2</div><div>
+      <div class="stept">20 заголовков → 5 финалистов <span class="chip c-llm">LLM в рамках правил</span> <span class="chip c-hum">выбор клиента</span></div>
+      <div class="stepd">жёсткие правила: ≤5 слов, без тире, без английского</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">3</div><div>
+      <div class="stept">10 превью-текстов <span class="chip c-llm">LLM</span> <span class="chip c-code">правило-валидатор</span> <span class="chip c-hum">выбор клиента</span></div>
+      <div class="stepd">дополняет заголовок, не повторяет; обязан содержать слово из темы видео</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">4</div><div>
+      <div class="stept">Полный пакет публикации <span class="chip c-llm">LLM</span> <span class="chip c-code">константы и шаблоны</span></div>
+      <div class="stepd">описание с таймкодами · закреп (константа, дословно) · промпт превью (шаблон + пул 11 стилей с ротацией)</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">5</div><div>
+      <div class="stept">Посты после ссылки на публикацию <span class="chip c-llm">LLM по форматным правилам</span></div>
+      <div class="stepd">Telegram ×2, Facebook, Community, Threads ×3 — Threads только цитатами из транскрипта</div></div></div>
+  </div>
+
+  <div class="flowtitle">Этап 2 — производство Reels (Claude Code: LLM-анализ + детерминированный код)</div>
+  <div class="flow">
+    <div class="step"><div class="num">1</div><div>
+      <div class="stept">Проверка видео <span class="chip c-code">код · ffprobe</span></div>
+      <div class="stepd">разрешение, длительность, позиция спикера в кадре</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">2</div><div>
+      <div class="stept">Транскрипция <span class="chip c-code">код · Whisper</span></div>
+      <div class="stepd">word-level таймкоды — точное начало и конец каждого слова</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">3</div><div>
+      <div class="stept">Выбор 5 фрагментов-кандидатов <span class="chip c-llm">LLM · усиленная модель</span> <span class="chip c-hum">человек выбирает 3</span></div>
+      <div class="stepd">критерии хука: curiosity gap, чистый старт, законченная мысль, 30–70 сек</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">4</div><div>
+      <div class="stept">Субтитры и рендер <span class="chip c-code">код · python + ffmpeg</span></div>
+      <div class="stepd">генерация ASS-субтитров, crop 9:16, буферы от хвостов чужих фраз</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">5</div><div>
+      <div class="stept">Копирайтинг: 5 превью + 5 заголовков на рилс <span class="chip c-llm">LLM по правилам</span> <span class="chip c-hum">выбор человека</span></div>
+      <div class="stepd">тематический якорь обязателен — зритель за полсекунды понимает, о чём видео</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">6</div><div>
+      <div class="stept">Обложки и матчинг <span class="chip c-llm">LLM</span> <span class="chip c-code">код</span></div>
+      <div class="stepd">соответствие файлов рилсам — только визуальной проверкой содержимого, не по имени файла</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">7</div><div>
+      <div class="stept">Интро-кадр + сборка <span class="chip c-code">код + валидатор</span></div>
+      <div class="stepd">конкатенация, проверка лимита платформы (90 сек)</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">8</div><div>
+      <div class="stept">Очередь постинга <span class="chip c-code">Notion БД через MCP</span></div>
+      <div class="stepd">контент-пакеты записываются в базу со статусом и временем публикации; позже упрощено по итогам эксплуатации</div></div></div>
+  </div>
+
+  <div class="note">Принцип на обеих линиях: на каждой развилке решает человек; LLM генерирует только
+  внутри правил; всё стабильное (константы, шаблоны, пулы стилей) вынесено из контекста сессии
+  в персистентный слой; операции с видео, файлами и таймкодами — только код. Плюс маршрутизация
+  моделей по стоимости: тяжёлая модель — на анализ фрагментов и копирайтинг, лёгкая — на механику.</div>
+
+  <h3>Что пошло не так</h3>
+  <p>Два слоя проблем — поведение LLM и инженерия видео. Все решения фиксировались в скиллах и
+  в «живом списке ошибок» в начале пайплайна, который перечитывается перед каждым шагом.</p>
+  <p><em>Поведение LLM:</em></p>
+  <ol class="fails">
+    <li><b>Превью-текст не из темы.</b> Модель предлагала абстрактно-красивые варианты
+    («ТЫ МЕНЯ ВИДИШЬ?»), не дающие зрителю понять тему за полсекунды. Закрыто правилом
+    тематического якоря: каждый вариант обязан содержать конкретное слово из видео.</li>
+    <li><b>Дрейф правил между сессиями.</b> На старте новой сессии модель нарушала установленное —
+    например, перефразировала комментарий-закреп, который должен воспроизводиться дословно.
+    Вывод: правила, живущие в контексте разговора, деградируют; всё критичное переехало в SKILL.md
+    с формулировками уровня «всегда дословно, никогда не перефразировать».</li>
+    <li><b>Ленивое чтение входных данных.</b> Модель могла не читать новый транскрипт, считая,
+    что речь о вчерашнем, или матчить обложки к рилсам по имени файла вместо содержимого.
+    Закрыто строгими триггерами: читать содержимое, не название; матчить только визуальной проверкой.</li>
+  </ol>
+  <p><em>Инженерия:</em></p>
+  <ol class="fails" start="4">
+    <li><b>Рилсы начинались с хвоста предыдущей фразы.</b> Сегментные таймкоды Whisper округлены;
+    реальный хвост фонемы выходит за timestamp. Лечение: старт от word-level таймкода первого слова
+    + буфер 0.15s от конца последнего слова предыдущего сегмента.</li>
+    <li><b>Субтитры уходили вперёд речи.</b> Причина — double-seek в ffmpeg. Зафиксировано правилом:
+    только простой seek.</li>
+  </ol>
+  <p>Часть функционала отмирала по итогам эксплуатации: теги отменили за ненадобностью, шаг
+  автопостинга упростили, имена художников в промптах превью заменили описательными стилями
+  (срабатывали guardrails генератора изображений).</p>
+
+  <h3>Метрики</h3>
+  <p>Формальных «до/после» не было: проект не корпоративный, исходный ручной процесс никто
+  не замерял. Оценивал по практическим критериям: приёмка клиентом — со временем пакеты принимались
+  без правок; выдержанный ежедневный ритм публикаций силами одного человека; объём — через систему
+  прошло ~150 длинных видео и ~450 Reels.</p>
+</section>
+
+<section id="q2">
+  <h2>Вопрос 2 — Граница LLM</h2>
+  <div class="qsub">Что сознательно не отдано модели — и почему</div>
+
+  <p>Мой рабочий критерий: LLM получает только задачи, где нужна генерация смысла и есть пространство
+  вариантов. Везде, где существует один правильный ответ — код, правила или БД. И второй критерий,
+  выведенный из практики: всё, что должно быть стабильным во времени, нельзя хранить в контексте
+  разговора — только в персистентном слое.</p>
+  <p>Что сознательно не отдано LLM в проектах из вопроса 1 и в моём скилле-движке создания лендингов:</p>
+
+  <ol class="fails">
+    <li><b>Время, файлы, монтаж — исполняет код, но под надзором.</b> Нарезка видео, расчёт таймкодов,
+    генерация субтитров, рендер — детерминированные скрипты (Whisper word-level + python + ffmpeg).
+    Нюанс, который я понял на практике: скрипты писала и запускала сама модель (Claude Code), поэтому
+    детерминированность исполнения не отменяла ошибок на уровне оркестрации — примерно в 80% случаев
+    всё проходило чисто, в остальных модель ошибалась (не тот таймкод, не тот файл), и это ловилось
+    ручной проверкой перед выпуском. Ключевая разница с чистой LLM-генерацией: ошибка кода
+    воспроизводима — найдя её один раз, я фиксировал исправление в «живом списке ошибок» пайплайна,
+    и она не повторялась. Ошибки свободной генерации так не чинятся. Поэтому контроль выпуска
+    остался за человеком — это осознанная часть архитектуры, а не недоработка.</li>
+    <li><b>Константы и шаблоны — фиксированные данные, не генерация.</b> Дословные текстовые блоки
+    (закреп), структуры промптов, пул стилей превью. LLM выбирает из пула — не изобретает. Причина
+    выстрадана: модель «творчески улучшала» то, что должно воспроизводиться байт-в-байт, особенно
+    на старте новой сессии.</li>
+    <li><b>Критерии готовности — пороги, не самооценка модели.</b> В движке лендингов фаза ресёрча
+    аудитории не закрывается, пока не набран порог: минимум 3–5 повторяющихся болей и 3+ возражения
+    из независимых источников. Без порога модель всегда считает, что собранного «достаточно», —
+    и уверенно строит дальше на пустоте.</li>
+    <li><b>Факты о людях — обязательная маркировка происхождения.</b> Каждое утверждение об аудитории
+    помечается: [НАЙДЕНО: источник] либо [ДОДУМАНО]. Додуманное запрещено выдавать за факт ниши.
+    Это самое опасное свойство LLM: она врёт правдоподобно, и ошибка вскрывается в конце, когда
+    переделывать дороже всего.</li>
+    <li><b>Состояние процесса — файлы, не память модели.</b> Каждая фаза пишет результат в свой
+    артефакт (research.md → avatar.md → offer.md → structure.md), следующая опирается на него.
+    Контекст длинной сессии деградирует; файл — нет.</li>
+    <li><b>Платформенные ограничения — валидаторы.</b> Лимит длительности видео (90 сек), формат
+    таймкодов, проверка соответствия файлов содержимому — программные проверки перед выпуском,
+    не «модель посмотрит внимательно».</li>
+  </ol>
+
+  <div class="note">Отдельный слой той же логики — маршрутизация моделей по стоимости ошибки:
+  тяжёлая модель только там, где решается смысл (отбор фрагментов, копирайтинг), дешёвая —
+  на механике. Это та же граница, проведённая уже внутри LLM-части. Скилл-движок лендингов могу
+  показать целиком — архитектура: тонкая процедура + справочники + защита от галлюцинаций.</div>
+</section>
+
+<section id="q3">
+  <h2>Вопрос 3 — Мини-кейс</h2>
+  <div class="qsub">«Можно ли уволить сотрудницу в декрете за прогул?» — дизайн ответа системы</div>
+
+  <p><b>Принцип дизайна.</b> Та же граница, что в вопросе 2: LLM понимает запрос и маршрутизирует —
+  но никогда не генерирует ответ по существу. Ответы в этой системе уже существуют — их написали
+  эксперты. Задача системы — довести человека до нужного экспертного материала за минимум шагов,
+  а там, где материала нет или цена ошибки высока, — до живого эксперта. Все критические решения
+  (свежесть, риск, эскалация) — детерминированные правила, не мнение модели.</p>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--blue-bg);border:1px solid var(--blue)"></i> LLM</span>
+    <span><i class="dot" style="background:var(--gray-bg);border:1px solid var(--gray)"></i> правило / код / БД</span>
+    <span><i class="dot" style="background:var(--green-bg);border:1px solid var(--green)"></i> пользователь</span>
+    <span><i class="dot" style="background:var(--orange-bg);border:1px solid var(--orange)"></i> живой эксперт</span>
+  </div>
+
+  <div class="flow">
+    <div class="step"><div class="num g">→</div><div>
+      <div class="stept">Запрос пользователя <span class="chip c-hum">кадровик</span></div>
+      <div class="stepd">«Можно ли уволить сотрудницу в декрете за прогул?»</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">1</div><div>
+      <div class="stept">Разбор запроса <span class="chip c-llm">LLM</span></div>
+      <div class="stepd">тема, правовые сущности, неоднозначности. Отвечать по существу — запрещено</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">2</div><div>
+      <div class="stept">Уточняющий вопрос с кнопками <span class="chip c-llm">LLM</span> <span class="chip c-hum">пользователь</span></div>
+      <div class="stepd">«декрет» в речи = 3 разных правовых статуса: беременность / отпуск по БиР /
+      отпуск по уходу. Правила увольнения различаются — система не угадывает молча</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">3</div><div>
+      <div class="stept">Оценка риска темы <span class="chip c-code">справочник, не LLM</span></div>
+      <div class="stepd">по списку, составленному юристами заранее: «увольнение защищённой категории» = высокий риск</div></div></div>
+    <div class="branch"><b>⚑ Высокий риск</b> — кнопка «обсудить с экспертом» показывается уже в первой выдаче</div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">4</div><div>
+      <div class="stept">Поиск по корпусу <span class="chip c-code">код</span></div>
+      <div class="stepd">статьи и готовые решения, созданные людьми</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">5</div><div>
+      <div class="stept">Фильтр свежести — жёстко, до ранжирования <span class="chip c-code">правило</span></div>
+      <div class="stepd">актуально → в выдачу · требует проверки → с явным предупреждением ·
+      устарело → не показывается никогда: в юридической теме устаревший ответ хуже отсутствия ответа</div></div></div>
+    <div class="branch"><b>Актуального нет вообще</b> → честное сообщение + передача эксперту
+      + сигнал контент-команде: «спрос есть, материал устарел» → очередь на обновление корпуса</div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num g">6</div><div>
+      <div class="stept">Выдача пользователю</div>
+      <div class="stepd">переформулировка «Вы спрашиваете о…» (проверка понимания) · 2–4 материала
+      экспертов с датой актуальности и аннотацией · плашка «это не юридическая консультация;
+      решения созданы экспертами, актуальность проверена на [дата]» · кнопка «обсудить с экспертом»</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num">7</div><div>
+      <div class="stept">Вернулся после просмотра <span class="chip c-code">счётчик в БД</span> <span class="chip c-llm">LLM</span></div>
+      <div class="stepd">возврат = «не решило» → счётчик итераций +1 (в БД, не в контексте) →
+      уточняющий диалог «что не подошло? чем ситуация отличается?» → новая попытка (шаги 4–6).
+      После 2-й неудачной итерации — карусель не крутим</div></div></div>
+    <div class="arr">▼</div>
+    <div class="step"><div class="num o">8</div><div>
+      <div class="stept">Передача живому эксперту <span class="chip c-exp">по триггерам-правилам</span></div>
+      <div class="stepd">а) тема высокого риска — предложение сразу · б) нет актуального контента ·
+      в) вторая неудачная итерация · г) пользователь попросил сам — в любой момент ·
+      д) классификатор не уверен в разборе — не угадывать.
+      Эксперт получает весь контекст: запрос, уточнения, что показано и что не подошло —
+      пользователь не рассказывает заново</div></div></div>
+  </div>
+
+  <h3>Ключевые решения</h3>
+  <p><b>Что показывает система.</b> Не ответ «можно/нельзя», а: переформулировку запроса
+  (пользователь видит, что его поняли правильно), подборку из 2–4 экспертных материалов с датами
+  актуальности и аннотациями, дисклеймер и — поскольку тема входит в справочник высокорисковых —
+  кнопку эксперта уже на первом экране. Конкретно этот запрос ещё и неоднозначен: «декрет» в бытовой
+  речи покрывает три разных правовых статуса с разными правилами увольнения. Система не угадывает
+  молча — задаёт один уточняющий вопрос с вариантами-кнопками. Это дешевле, чем мусорная выдача.</p>
+  <p><b>Устаревший контент.</b> Фильтр свежести стоит до ранжирования и работает жёстко: устаревшее
+  не показывается никогда. Промежуточный статус «требует проверки» показывается с явным
+  предупреждением. Если по теме нет ничего актуального — система честно говорит об этом, передаёт
+  эксперту и оставляет сигнал контент-команде: частота таких сигналов = приоритет очереди
+  на актуализацию корпуса. Так пробелы корпуса чинятся спросом.</p>
+  <p><b>Возврат пользователя.</b> Возврат после просмотра — это данные: материал не решил задачу.
+  Система не повторяет ту же выдачу, а уточняет, что не подошло, и делает вторую попытку. Счётчик
+  итераций живёт в БД сессии, не в контексте модели. После второй неудачи — эксперт: третья итерация
+  почти никогда не добавляет ценности, а раздражение растёт.</p>
+  <p><b>Момент передачи эксперту.</b> Пять триггеров — все детерминированные (см. схему). Важно:
+  эксперт получает накопленный контекст диалога, чтобы пользователь не рассказывал всё заново —
+  иначе эскалация ощущается как поражение, а не как сервис.</p>
+</section>
+
+<section id="q4">
+  <h2>Вопрос 4 — Среда</h2>
+  <div class="qsub">Опыт интеграций · Битрикс24 и 1С</div>
+
+  <p>С Битрикс24 и 1С не работал — пишу прямо. amoCRM тоже.</p>
+  <p><b>Что есть реально.</b> Ежедневно работаю через MCP — это мой основной механизм связки LLM
+  с внешними системами. Живой пример из вопроса 1: Claude через MCP писал готовые контент-пакеты
+  в базу Notion — как записи со статусом, временем публикации и привязкой файлов. Эта база работала
+  как очередь на публикацию. Полную автоматизацию постинга из неё (через Metricool) до продакшена
+  не докрутил — посчитал по затратам и отменил, постил из очереди руками. Кроме MCP: публикация
+  и деплой через GitHub (gh CLI), фоновые сервисы на macOS — локальный сервер транскрипции whisper,
+  автозапуск через LaunchAgent, связки на bash. Самое сложное для меня всегда было не «подключить»,
+  а уследить за состоянием между системами: файл уже лежит, а записи о нём нет; статус в базе
+  не обновился. Приучил себя строить пайплайны так, чтобы после каждого шага оставался след,
+  который можно проверить.</p>
+  <p><b>Как буду осваивать ваш ландшафт.</b> Мой способ один, и он проверен: беру маленькую реальную
+  задачу, довожу до работающего результата с Claude в паре, все грабли записываю. Так я освоил всё
+  перечисленное — от MCP до сборки iOS-приложения, не будучи программистом. У Битрикс24
+  документированный REST API и поддержка MCP — начну с простого: выгрузить данные, ничего не ломая,
+  показать результат. С 1С честно сложнее, её экосистему не знаю — там буду опираться на тех
+  в команде, кто знает конфигурацию изнутри, и брать на себя AI-сторону связки.</p>
+</section>
+
+<footer>
+  <p>P.S. Этот ответ собран в моём рабочем Claude-процессе — тем же способом, каким строились
+  описанные воркфлоу. Эта страница — его часть.</p>
+  <p>Вадим Бондаренко · <a href="mailto:pqp.msk.bondarenko@gmail.com">pqp.msk.bondarenko@gmail.com</a></p>
+</footer>
+
+</div>
+</body>
+</html>
